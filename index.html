@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Muhasebeci">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#312e81">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <title>Muhasebeci</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="vendor/chart.umd.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">₺</div>
+      <div>
+        <div class="brand-name">Muhasebeci</div>
+        <div class="brand-sub">Kişisel bütçe defteri</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <a data-page="dashboard"><span>🏠</span>Panel</a>
+      <a data-page="transactions"><span>🧾</span>İşlemler</a>
+      <a data-page="daily"><span>📅</span>Günlük Görünüm</a>
+      <a data-page="plan"><span>⏰</span>Ödeme Planı</a>
+      <a data-page="debts"><span>🤝</span>Borçlar & Alacaklar</a>
+      <a data-page="analysis"><span>📊</span>Analizler</a>
+      <a data-page="report"><span>📝</span>Ay Sonu Özeti</a>
+      <a data-page="settings"><span>⚙️</span>Ayarlar</a>
+    </nav>
+    <button class="btn-add-side" id="sideAdd">＋ Yeni İşlem <kbd>N</kbd></button>
+    <div class="sidebar-foot">
+      <button class="theme-toggle" id="themeToggle" title="Tema değiştir">🌙 Koyu tema</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Panel</h1>
+        <div class="page-sub" id="pageSub"></div>
+      </div>
+      <div class="month-nav" id="monthNav">
+        <button id="prevMonth" title="Önceki ay">‹</button>
+        <div class="month-label" id="monthLabel"></div>
+        <button id="nextMonth" title="Sonraki ay">›</button>
+        <button class="today-btn" id="thisMonth">Bu ay</button>
+      </div>
+    </header>
+    <section id="view"></section>
+  </main>
+
+  <nav id="tabbar">
+    <button data-page="dashboard"><span>🏠</span>Panel</button>
+    <button data-page="transactions"><span>🧾</span>İşlemler</button>
+    <button id="tabAdd" aria-label="Yeni işlem">＋</button>
+    <button data-page="analysis"><span>📊</span>Analiz</button>
+    <button id="tabMore"><span>☰</span>Menü</button>
+  </nav>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" id="modalBox"></div>
+  </div>
+  <div id="toasts"></div>
+
+  <script src="store.js"></script>
+  <script src="detail.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
