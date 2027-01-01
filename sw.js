@@ -1,5 +1,5 @@
 /* İnternetsiz açılış için uygulama dosyalarını saklar. Herhangi bir dosya değişince SURUM artırılmalı. */
-const SURUM = 'muhasebeci-3';
+const SURUM = 'muhasebeci-4';
 const DOSYALAR = ['./', 'index.html', 'style.css', 'mobile.css', 'store.js', 'detail.js', 'app.js', 'vendor/chart.umd.min.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => e.waitUntil(

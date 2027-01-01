@@ -1333,24 +1333,34 @@ async function exportBackup() {
   await reload(); render(); toast('Yedek hazırlandı');
 }
 function importBackup() {
+  // iPhone, sayfaya eklenmemiş dosya kutusunun seçimini iletmeyebiliyor; bu yüzden kutu sayfada durur
+  $('#filePick')?.remove();
   const inp = document.createElement('input');
-  inp.type = 'file'; inp.accept = '.json,application/json';
-  inp.onchange = async () => {
+  inp.type = 'file'; inp.id = 'filePick'; inp.accept = '.json,application/json';
+  inp.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  inp.addEventListener('change', async () => {
     const file = inp.files[0];
     if (!file) return;
-    const content = await file.text();
-    if (S.data.transactions.length && !(await confirmBox('Yedekten geri yükle', `Bu cihazdaki <b>${S.data.transactions.length}</b> işlem ve diğer tüm veriler, seçtiğin yedekle değiştirilecek. Devam edilsin mi?`))) return;
-    const n = await api('import_backup', content);
-    await api('apply_recurring');
-    await reload(); applyTheme(S.data.settings.theme || 'light'); render(); toast(`Yedek yüklendi: ${n} işlem`);
-  };
+    try { await loadBackupFile(file); }
+    catch (e) { if (!e.shown) toast(`Yedek yüklenemedi: ${e.message || e}`, 'err'); }
+    finally { inp.remove(); }
+  });
+  document.body.appendChild(inp);
   inp.click();
+}
+async function loadBackupFile(file) {
+  toast('Dosya okunuyor…');
+  const content = await file.text();
+  if (S.data.transactions.length && !(await confirmBox('Yedekten geri yükle', `Bu cihazdaki <b>${S.data.transactions.length}</b> işlem ve diğer tüm veriler, seçtiğin yedekle değiştirilecek. Devam edilsin mi?`))) return;
+  const n = await api('import_backup', content);
+  await api('apply_recurring');
+  await reload(); applyTheme(S.data.settings.theme || 'light'); render(); toast(`Yedek yüklendi: ${n} işlem`);
 }
 
 function settingsData(body) {
   const last = S.data.settings.lastBackup;
   body.innerHTML = `<div class="grid g-2" style="max-width:1000px">
-    <div class="card"><h3>📱 Verilerin nerede?</h3>
+    <div class="card"><h3>📱 Verilerin nerede? <small>sürüm 4</small></h3>
       <p>Tüm kayıtların yalnızca <b>bu cihazda</b> duruyor; internete gönderilmez. Toplam ${S.data.transactions.length} işlem kayıtlı.</p>
       <p class="muted">Uygulamayı ana ekrandan silersen kayıtların da silinir. Ayda bir yedek alıp iCloud Drive'a kaydet.</p>
       <p class="muted">Son yedek: <b>${last ? dayLabel(last) : 'henüz alınmadı'}</b></p></div>
